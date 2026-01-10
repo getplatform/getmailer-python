@@ -54,6 +54,20 @@ class SendTemplateEmailRequest:
 
 EmailStatus = Literal["sent", "scheduled", "queued", "failed"]
 
+# Test mode simulation types
+
+SimulatableEvent = Literal["delivered", "opened", "clicked", "bounced", "complained"]
+
+
+@dataclass
+class SimulateEventResponse:
+    """Simulate event response."""
+
+    success: bool
+    email_id: str
+    event: SimulatableEvent
+    message: str
+
 
 @dataclass
 class EmailResponse:

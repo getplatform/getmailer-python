@@ -161,7 +161,7 @@ def webhook_example():
     webhook = client.webhooks.create(
         name="Email Events Webhook",
         url="https://yourdomain.com/webhooks/getmailer",
-        events=["email.sent", "email.delivered", "email.bounced", "email.complained"],
+        events=["SENT", "DELIVERED", "OPENED", "CLICKED", "BOUNCED", "COMPLAINED", "FAILED"],
     )
 
     print(f"Webhook created: {webhook['name']}")

@@ -266,6 +266,42 @@ class Emails:
         """
         return self.client.request("DELETE", "/api/batch", query={"id": batch_id})
 
+    def simulate(self, email_id: str, event: str) -> Any:
+        """
+        Simulate an event for a test mode email.
+
+        Use this to test your webhook integrations without sending real emails.
+        Only works for emails sent with test_mode=True.
+
+        Args:
+            email_id: Email ID (must be a test mode email)
+            event: Event to simulate. One of: 'delivered', 'opened', 'clicked', 'bounced', 'complained'
+
+        Returns:
+            Simulate event response with success status
+
+        Example:
+            # Send a test email
+            email = mailer.emails.send(
+                from_email='sender@example.com',
+                to='recipient@example.com',
+                subject='Test',
+                html='<p>Test</p>',
+                test_mode=True,
+            )
+
+            # Simulate delivery event (triggers webhook)
+            mailer.emails.simulate(email['id'], 'delivered')
+
+            # Simulate open event
+            mailer.emails.simulate(email['id'], 'opened')
+        """
+        return self.client.request(
+            "POST",
+            f"/api/emails/{email_id}/simulate",
+            body={"event": event},
+        )
+
 
 class AsyncEmails:
     """Async email operations."""
@@ -427,3 +463,23 @@ class AsyncEmails:
     async def cancel_batch(self, batch_id: str) -> Any:
         """Cancel a batch (async)."""
         return await self.client.request("DELETE", "/api/batch", query={"id": batch_id})
+
+    async def simulate(self, email_id: str, event: str) -> Any:
+        """
+        Simulate an event for a test mode email (async).
+
+        Use this to test your webhook integrations without sending real emails.
+        Only works for emails sent with test_mode=True.
+
+        Args:
+            email_id: Email ID (must be a test mode email)
+            event: Event to simulate. One of: 'delivered', 'opened', 'clicked', 'bounced', 'complained'
+
+        Returns:
+            Simulate event response with success status
+        """
+        return await self.client.request(
+            "POST",
+            f"/api/emails/{email_id}/simulate",
+            body={"event": event},
+        )

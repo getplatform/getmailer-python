@@ -47,8 +47,8 @@ dev = [
 [project.urls]
 Homepage = "https://getmailer.com"
 Documentation = "https://docs.getmailer.com"
-Repository = "https://github.com/getmailer/getmailer"
-"Bug Tracker" = "https://github.com/getmailer/getmailer/issues"
+Repository = "https://github.com/getplatform/getmailer"
+"Bug Tracker" = "https://github.com/getplatform/getmailer/issues"
 
 [tool.setuptools]
 packages = ["getmailer"]

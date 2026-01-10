@@ -412,6 +412,6 @@ MIT License - See LICENSE file for details.
 ## Support
 
 - **Documentation**: https://docs.getmailer.com
-- **GitHub**: https://github.com/getmailer/getmailer
-- **Issues**: https://github.com/getmailer/getmailer/issues
+- **GitHub**: https://github.com/getplatform/getmailer
+- **Issues**: https://github.com/getplatform/getmailer/issues
 - **Email**: support@getmailer.com

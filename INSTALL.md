@@ -19,7 +19,7 @@ python -c "from getmailer import GetMailer; print('GetMailer SDK installed succe
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/getmailer/getmailer.git
+git clone https://github.com/getplatform/getmailer.git
 cd getmailer/packages/sdk-python
 ```
 

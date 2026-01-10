@@ -8,10 +8,10 @@ from pydantic import BaseModel, Field
 
 
 class EmailStatus(str, Enum):
-    """Email delivery status."""
+    """Email delivery status. Auto-generated from @getmailer/constants."""
 
-    PENDING = "PENDING"
     QUEUED = "QUEUED"
+    PENDING = "PENDING"
     SENT = "SENT"
     DELIVERED = "DELIVERED"
     OPENED = "OPENED"
@@ -19,6 +19,7 @@ class EmailStatus(str, Enum):
     BOUNCED = "BOUNCED"
     COMPLAINED = "COMPLAINED"
     FAILED = "FAILED"
+
 
 
 class Email(BaseModel):
@@ -99,8 +100,8 @@ class Template(BaseModel):
         populate_by_name = True
 
 
-class WebhookEvent(str, Enum):
-    """Webhook event types."""
+class WebhookEmailEvent(str, Enum):
+    """Email webhook event types. Auto-generated from @getmailer/constants."""
 
     SENT = "SENT"
     DELIVERED = "DELIVERED"
@@ -109,7 +110,24 @@ class WebhookEvent(str, Enum):
     BOUNCED = "BOUNCED"
     COMPLAINED = "COMPLAINED"
     FAILED = "FAILED"
-    UNSUBSCRIBED = "UNSUBSCRIBED"
+
+
+class WebhookAutomationEvent(str, Enum):
+    """Automation webhook event types. Auto-generated from @getmailer/constants."""
+
+    SEQUENCE_ENROLLED = "sequence.enrolled"
+    SEQUENCE_COMPLETED = "sequence.completed"
+    SEQUENCE_EXITED = "sequence.exited"
+    SEQUENCE_STEP_SENT = "sequence.step.sent"
+    SEQUENCE_STEP_SKIPPED = "sequence.step.skipped"
+    SEQUENCE_PAUSED = "sequence.paused"
+    SEQUENCE_RESUMED = "sequence.resumed"
+    TRIGGER_FIRED = "trigger.fired"
+
+
+# Union type for all webhook events
+WebhookEvent = WebhookEmailEvent | WebhookAutomationEvent
+
 
 
 class Webhook(BaseModel):

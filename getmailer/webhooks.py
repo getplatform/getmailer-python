@@ -6,11 +6,46 @@ if TYPE_CHECKING:
     from .client import AsyncGetMailer, GetMailer
 
 
+# Auto-generated from @getmailer/constants - DO NOT EDIT MANUALLY
+WEBHOOK_EMAIL_EVENTS = [
+    "SENT",
+    "DELIVERED",
+    "OPENED",
+    "CLICKED",
+    "BOUNCED",
+    "COMPLAINED",
+    "FAILED",
+]
+
+WEBHOOK_AUTOMATION_EVENTS = [
+    "sequence.enrolled",
+    "sequence.completed",
+    "sequence.exited",
+    "sequence.step.sent",
+    "sequence.step.skipped",
+    "sequence.paused",
+    "sequence.resumed",
+    "trigger.fired",
+]
+
+# Combined list of all webhook events
+WEBHOOK_EVENTS = WEBHOOK_EMAIL_EVENTS + WEBHOOK_AUTOMATION_EVENTS
+
+
 class Webhooks:
     """Webhook operations."""
 
     def __init__(self, client: "GetMailer") -> None:
         self.client = client
+
+    def get_event_types(self) -> Dict[str, List[str]]:
+        """
+        Get available webhook event types from the API.
+
+        Returns dict with 'email', 'automation', and 'all' event lists.
+        Source of truth for valid webhook events.
+        """
+        return self.client.request("GET", "/api/webhook-events")
 
     def list(self) -> Any:
         """List all webhooks."""
@@ -49,6 +84,15 @@ class AsyncWebhooks:
 
     def __init__(self, client: "AsyncGetMailer") -> None:
         self.client = client
+
+    async def get_event_types(self) -> Dict[str, List[str]]:
+        """
+        Get available webhook event types from the API (async).
+
+        Returns dict with 'email', 'automation', and 'all' event lists.
+        Source of truth for valid webhook events.
+        """
+        return await self.client.request("GET", "/api/webhook-events")
 
     async def list(self) -> Any:
         """List all webhooks (async)."""

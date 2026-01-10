@@ -244,13 +244,28 @@ print(f"Valid: {result['summary']['valid']}, Invalid: {result['summary']['invali
 
 ### Webhook Management
 
+#### Get Available Event Types
+
+```python
+from getmailer.webhooks import WEBHOOK_EVENTS
+
+# Use the constant for local validation
+print(WEBHOOK_EVENTS)  # ['SENT', 'DELIVERED', 'OPENED', 'CLICKED', 'BOUNCED', 'COMPLAINED', 'FAILED']
+
+# Or fetch from API (source of truth)
+event_types = client.webhooks.get_event_types()
+print(event_types['email'])       # Email events
+print(event_types['automation'])  # Automation events
+print(event_types['all'])         # All events
+```
+
 #### Create Webhook
 
 ```python
 webhook = client.webhooks.create(
     name="Email Events",
     url="https://yourdomain.com/webhooks/email-events",
-    events=["email.sent", "email.delivered", "email.bounced"],
+    events=["SENT", "DELIVERED", "BOUNCED"],
 )
 print(f"Webhook secret: {webhook['secret']}")
 ```
@@ -346,4 +361,4 @@ MIT License - see LICENSE file for details.
 
 - Documentation: https://docs.getmailer.com
 - Email: support@getmailer.com
-- GitHub Issues: https://github.com/getmailer/getmailer/issues
+- GitHub Issues: https://github.com/getplatform/getmailer/issues
